@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tự tin học tập – Trắc nghiệm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Be+Vietnam+Pro:wght@300;400;500;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fbfaf6; --ink:#15151a; --card:#f6f3ec; --blue:#5b7f9c; --gold:#e2b43a; --gold-d:#b98a14;
+  --teal:#7fb0ae; --teal-d:#4f8a8c; --ok:#2e9e6b; --ok-bg:#e3f5ec; --bad:#d4534f; --bad-bg:#fbe9e8;
+  --opt:#ffffff; --line:#e4dfd2; --shadow:rgba(60,80,100,.22);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;--bg:#14202a;--ink:#f1efe8;--card:#1f3040;--blue:#9cc0dc;--opt:#1b2b39;--line:#31475a;--shadow:rgba(0,0,0,.45);
+  --ok-bg:#14382b;--bad-bg:#3d1f1f;--teal:#2f5f66;--teal-d:#244a52}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#14202a;--ink:#f1efe8;--card:#1f3040;--blue:#9cc0dc;--opt:#1b2b39;--line:#31475a;--shadow:rgba(0,0,0,.45);--ok-bg:#14382b;--bad-bg:#3d1f1f;--teal:#2f5f66;--teal-d:#244a52}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;overflow:hidden}
+body{background:#0f1a22;color:var(--ink);font-family:'Be Vietnam Pro',system-ui,sans-serif}
+.stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;margin:-360px 0 0 -640px;transform-origin:center;background:var(--bg);overflow:hidden;display:flex;align-items:center;padding:50px 80px 120px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.art{position:absolute;pointer-events:none}
+.top{top:0;right:0;width:560px;animation:sway 9s ease-in-out infinite alternate;transform-origin:top right}
+.bot{left:0;bottom:0;width:100%;height:190px}
+.mum{position:absolute;filter:drop-shadow(0 6px 8px rgba(150,110,20,.25));animation:spin 40s linear infinite}
+.m1{left:-60px;bottom:70px;width:270px}
+.m2{right:90px;bottom:-30px;width:200px;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sway{to{transform:rotate(2.5deg) scale(1.03)}}
+.dot{position:absolute;width:12px;height:12px;border-radius:50%;background:#f0559c;left:430px;top:80px;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.8);opacity:.5}}
+.grid{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:400px 1fr;gap:60px;align-items:center}
+.title{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:84px;line-height:.9;letter-spacing:.03em;text-transform:uppercase;position:relative;margin-bottom:-6px;z-index:3}
+.title em{display:block;font-family:'Dancing Script',cursive;font-style:normal;text-transform:none;color:var(--gold);font-size:.62em;margin:-.1em 0 0 .7em;letter-spacing:0}
+.card{background:var(--card);border-radius:18px;padding:30px 34px;box-shadow:0 14px 26px var(--shadow);animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.card h2{font-weight:300;font-size:64px;line-height:1.05;color:var(--blue);text-transform:uppercase}
+.card h2 b{font-weight:500;display:block}
+.prog{display:flex;gap:8px;margin-top:20px}
+.prog i{flex:1;height:6px;border-radius:9px;background:var(--line);overflow:hidden;position:relative}
+.prog i::after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .6s}
+.prog i.on::after{transform:scaleX(1)}
+.score{margin-top:14px;font-size:14px;color:var(--blue)}
+.panel{animation:slide .6s cubic-bezier(.2,.8,.2,1) both}
+.q{font-size:21px;line-height:1.65;font-weight:500;margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:14px;align-items:center;background:var(--opt);border:2px solid var(--line);border-radius:14px;padding:10px 16px;font-size:17px;line-height:1.45;
+  opacity:0;animation:slide .55s cubic-bezier(.2,.8,.2,1) forwards;transition:transform .25s,border-color .25s,box-shadow .25s,background .25s}
+.opt:nth-child(1){animation-delay:.15s}.opt:nth-child(2){animation-delay:.27s}.opt:nth-child(3){animation-delay:.39s}.opt:nth-child(4){animation-delay:.51s}
+.opt .k{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:600;background:var(--card);color:var(--blue);transition:.25s}
+.opt:hover:not(.lock){transform:translateX(8px);border-color:var(--gold);box-shadow:0 8px 20px var(--shadow)}
+.opt:hover:not(.lock) .k{background:var(--gold);color:#fff}
+.opt:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opt.lock{cursor:default}
+.opt.ok{background:var(--ok-bg);border-color:var(--ok);animation:pop .5s}
+.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{background:var(--bad-bg);border-color:var(--bad);animation:shake .5s}
+.opt.bad .k{background:var(--bad);color:#fff}
+.opt.dim{opacity:.55}
+.fb{margin-top:14px;border-left:4px solid var(--gold);padding:12px 16px;background:var(--card);border-radius:0 12px 12px 0;line-height:1.6;font-size:15px;animation:slide .5s both}
+.btn{all:unset;cursor:pointer;margin-top:14px;display:inline-block;background:var(--blue);color:#fff;padding:12px 28px;border-radius:99px;font-weight:600;transition:.25s;box-shadow:0 8px 18px var(--shadow)}
+.btn:hover{transform:translateY(-3px) scale(1.04);background:var(--gold-d)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.intro p,.end p{line-height:1.95;font-size:22px}
+.big{font-family:'Dancing Script',cursive;color:var(--gold-d);font-size:100px;line-height:1}
+.hidden{display:none}
+.petal{position:fixed;z-index:50;width:12px;height:18px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:linear-gradient(var(--gold),#f3d77a);pointer-events:none;animation:fly 1.3s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.95)}}
+@keyframes slide{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes pop{40%{transform:scale(1.04)}}
+@keyframes shake{25%{transform:translateX(-9px)}50%{transform:translateX(9px)}75%{transform:translateX(-5px)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d56b"/><stop offset="1" stop-color="#d49a1c"/></linearGradient>
+    <linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9cc7c1"/><stop offset="1" stop-color="#5d8fa3"/></linearGradient>
+    <symbol id="mum" viewBox="0 0 200 200">
+      <g id="ring" fill="url(#pg)" stroke="#b98a14" stroke-width="1.2">
+        <path id="pt" d="M100 100C84 62 92 26 100 6C108 26 116 62 100 100Z"/>
+        <use href="#pt" transform="rotate(20 100 100)"/><use href="#pt" transform="rotate(40 100 100)"/><use href="#pt" transform="rotate(60 100 100)"/>
+        <use href="#pt" transform="rotate(80 100 100)"/><use href="#pt" transform="rotate(100 100 100)"/><use href="#pt" transform="rotate(120 100 100)"/>
+        <use href="#pt" transform="rotate(140 100 100)"/><use href="#pt" transform="rotate(160 100 100)"/><use href="#pt" transform="rotate(180 100 100)"/>
+        <use href="#pt" transform="rotate(200 100 100)"/><use href="#pt" transform="rotate(220 100 100)"/><use href="#pt" transform="rotate(240 100 100)"/>
+        <use href="#pt" transform="rotate(260 100 100)"/><use href="#pt" transform="rotate(280 100 100)"/><use href="#pt" transform="rotate(300 100 100)"/>
+        <use href="#pt" transform="rotate(320 100 100)"/><use href="#pt" transform="rotate(340 100 100)"/>
+      </g>
+      <g transform="translate(100 100) scale(.62) rotate(10) translate(-100 -100)" fill="url(#pg)" stroke="#b98a14" stroke-width="1.6">
+        <use href="#pt"/><use href="#pt" transform="rotate(30 100 100)"/><use href="#pt" transform="rotate(60 100 100)"/><use href="#pt" transform="rotate(90 100 100)"/>
+        <use href="#pt" transform="rotate(120 100 100)"/><use href="#pt" transform="rotate(150 100 100)"/><use href="#pt" transform="rotate(180 100 100)"/><use href="#pt" transform="rotate(210 100 100)"/>
+        <use href="#pt" transform="rotate(240 100 100)"/><use href="#pt" transform="rotate(270 100 100)"/><use href="#pt" transform="rotate(300 100 100)"/><use href="#pt" transform="rotate(330 100 100)"/>
+      </g>
+      <circle cx="100" cy="100" r="13" fill="#c97d10"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="stage" id="stage">
+  <svg class="art top" viewBox="0 0 560 200" aria-hidden="true">
+    <path d="M40 0H560V90C520 70 480 120 430 100C380 80 340 140 290 110C240 85 200 110 160 80C120 55 80 60 40 0Z" fill="url(#wg)" opacity=".9"/>
+    <path d="M200 0H560V50C500 40 470 70 410 55C350 40 300 80 250 50C230 35 215 20 200 0Z" fill="var(--teal-d)" opacity=".55"/>
+    <ellipse cx="330" cy="38" rx="14" ry="7" fill="var(--bg)" opacity=".8"/><ellipse cx="450" cy="62" rx="11" ry="6" fill="var(--bg)" opacity=".8"/>
+  </svg>
+  <span class="dot"></span>
+  <svg class="art bot" viewBox="0 0 1200 230" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 120C120 80 200 150 330 120C470 85 540 160 690 125C820 95 940 150 1060 110C1130 90 1170 100 1200 90V230H0Z" fill="url(#wg)" opacity=".75"/>
+    <path d="M0 165C140 130 230 190 380 160C520 130 640 195 800 160C940 130 1080 180 1200 150V230H0Z" fill="var(--teal-d)" opacity=".85"/>
+    <ellipse cx="260" cy="190" rx="26" ry="9" fill="var(--bg)" opacity=".7"/><ellipse cx="620" cy="200" rx="20" ry="7" fill="var(--bg)" opacity=".7"/><ellipse cx="980" cy="185" rx="28" ry="9" fill="var(--bg)" opacity=".7"/>
+  </svg>
+  <svg class="mum m1" aria-hidden="true"><use href="#mum"/></svg>
+  <svg class="mum m2" aria-hidden="true"><use href="#mum"/></svg>
+
+  <div class="grid">
+    <section>
+      <div class="title">Tự tin<em>học tập</em></div>
+      <div class="card">
+        <h2 id="side">Qua<b>bài học</b></h2>
+        <div class="prog" id="prog"></div>
+        <div class="score" id="score"></div>
+      </div>
+    </section>
+    <section id="view" aria-live="polite"></section>
+  </div>
+</main>
+
+<script>
+const Q=[
+ {q:"Khi gặp một bài toán khó vượt quá khả năng hiện tại, cách ứng xử nào thể hiện sự tự tin đúng đắn nhất?",
+  o:["Bỏ qua vì sợ làm sai.","Chờ bạn bè giải rồi chép lại.","Chủ động thử nhiều cách giải và tìm sự giúp đỡ khi cần.","Khẳng định mình chắc chắn đúng dù chưa kiểm tra."],a:2,
+  e:"Tự tin đúng đắn là dám thử, dám sai và biết nhờ giúp đỡ để tiến bộ, chứ không né tránh hay tự cho mình luôn đúng."},
+ {q:"Một học sinh luôn đạt điểm cao nhưng không dám phát biểu vì sợ sai. Điều này cho thấy điều gì?",
+  o:["Học sinh thiếu kiến thức.","Học sinh chưa thực sự tin tưởng vào năng lực của bản thân.","Học sinh không có tinh thần học tập.","Học sinh không cần rèn luyện thêm."],a:1,
+  e:"Điểm cao chứng tỏ có năng lực, nhưng nỗi sợ sai cho thấy bạn ấy chưa tin vào chính mình và cần rèn luyện sự mạnh dạn."},
+ {q:"Đâu là biểu hiện phân biệt rõ nhất giữa tự tin và tự cao trong học tập?",
+  o:["Tự tin là dám thể hiện năng lực, tự cao là xem nhẹ người khác.","Tự tin là luôn cho mình đúng, tự cao là biết tiếp thu.","Tự tin là không cần sự giúp đỡ, tự cao là chủ động học hỏi.","Tự tin là không bao giờ mắc lỗi, tự cao là chấp nhận sai lầm."],a:0,
+  e:"Người tự tin tin vào năng lực của mình nhưng vẫn tôn trọng người khác; người tự cao thì đánh giá thấp những người xung quanh."}
+];
+const L="ABCD";let i=-1,score=0,busy=false;
+const $=s=>document.querySelector(s),view=$("#view");
+
+function prog(){ $("#prog").innerHTML=Q.map((_,n)=>`<i class="${n<=i&&i>=0&&n<i+ (busy?1:0)?'on':''}"></i>`).join("");}
+function side(t){ $("#side").innerHTML=t; }
+function setScore(){ $("#score").textContent=i>=0&&i<Q.length?`Câu ${i+1}/${Q.length} · Điểm: ${score}`:""; }
+
+function intro(){
+  i=-1;score=0;side("Qua<b>bài học</b>");prog();setScore();
+  view.innerHTML=`<div class="panel intro"><p>Mỗi người cần tin tưởng vào năng lực của bản thân, không nên tự ti hay dễ dàng từ bỏ cơ hội chỉ vì những ý kiến không đồng tình từ người khác. Hãy mạnh dạn thể hiện bản thân, dám đón nhận thử thách và không ngừng hoàn thiện mình.</p>
+  <button class="btn" id="go">Bắt đầu thử thách →</button></div>`;
+  $("#go").onclick=next;
+}
+function next(){
+  i++; if(i>=Q.length) return end();
+  busy=false;side(`Câu<b>${i+1}</b>`);prog();setScore();
+  const q=Q[i];
+  view.innerHTML=`<div class="panel"><p class="q">${q.q}</p><div class="opts">${q.o.map((t,n)=>`<button class="opt" data-n="${n}"><span class="k">${L[n]}</span><span>${t}</span></button>`).join("")}</div><div id="after"></div></div>`;
+  view.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(b));
+}
+function pick(b){
+  if(busy)return;busy=true;
+  const n=+b.dataset.n,q=Q[i],all=[...view.querySelectorAll(".opt")];
+  all.forEach(x=>{x.classList.add("lock");if(x!==b)x.classList.add("dim")});
+  all[q.a].classList.remove("dim");all[q.a].classList.add("ok");
+  const right=n===q.a;
+  if(right){score++;burst(b)}else b.classList.replace("dim","bad");
+  if(!right)b.classList.remove("dim");
+  $("#after").innerHTML=`<div class="fb"><b>${right?"Chính xác! 🌼":"Chưa đúng, đáp án đúng là "+L[q.a]+"."}</b><br>${q.e}</div><button class="btn" id="nx">${i<Q.length-1?"Câu tiếp theo →":"Xem kết quả →"}</button>`;
+  $("#nx").onclick=next;$("#nx").focus();
+  prog();setScore();
+}
+function end(){
+  side("Hoàn<b>thành</b>");$("#prog").innerHTML=Q.map(()=>'<i class="on"></i>').join("");$("#score").textContent="";
+  const m=score===Q.length?"Tuyệt vời! Bạn đã hiểu rất rõ về sự tự tin trong học tập.":score>=2?"Làm tốt lắm! Hãy tiếp tục rèn luyện để ngày càng tự tin hơn.":"Đừng nản chí! Mỗi lần thử là một bước tiến, hãy thử lại nhé.";
+  view.innerHTML=`<div class="panel end"><div class="big">${score}/${Q.length}</div><p>${m}</p><button class="btn" id="re">Làm lại ↺</button></div>`;
+  $("#re").onclick=intro; if(score>=2){const r=view.getBoundingClientRect();for(let k=0;k<3;k++)setTimeout(()=>burst($(".big")),k*250)}
+}
+function burst(el){
+  const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  for(let k=0;k<22;k++){const p=document.createElement("span");p.className="petal";
+    p.style.left=cx+"px";p.style.top=cy+"px";
+    const a=Math.random()*6.28,d=60+Math.random()*140;
+    p.style.setProperty("--x",Math.cos(a)*d+"px");p.style.setProperty("--y",Math.sin(a)*d-40+"px");p.style.setProperty("--r",Math.random()*720-360+"deg");
+    document.body.appendChild(p);setTimeout(()=>p.remove(),1400)}
+}
+function fit(){$("#stage").style.transform="scale("+Math.min(innerWidth/1280,innerHeight/720)+")"}
+addEventListener("resize",fit);fit();
+intro();
+</script>
+</body>
+</html>
